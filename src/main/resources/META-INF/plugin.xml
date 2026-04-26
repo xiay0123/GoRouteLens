@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.xiay.httpendpoints</id>
+    <name>Go HTTP Endpoints</name>
+    <vendor email="xiay@example.com" url="https://github.com/xiay">Xiay</vendor>
+
+    <description><![CDATA[
+    A GoLand plugin for identifying HTTP endpoints in Go code.
+
+    <h3>Features:</h3>
+    <ul>
+        <li>Identifies standard library net/http routes (http.HandleFunc, http.Handle)</li>
+        <li>Identifies Gin framework routes (router.GET, router.POST, etc.)</li>
+        <li>Identifies Echo framework routes (e.GET, e.POST, etc.)</li>
+        <li>Identifies Swagger annotations (@Router, @Summary)</li>
+        <li>Tool window showing all HTTP endpoints</li>
+        <li>Gutter icons for quick navigation</li>
+        <li>Navigation support (Ctrl+Click to jump)</li>
+    </ul>
+    ]]></description>
+
+    <!-- Compatible with GoLand and IntelliJ IDEA with Go plugin -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.go</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="HTTP Endpoints"
+                    secondary="true"
+                    icon="AllIcons.Webreferences.Server"
+                    anchor="right"
+                    factoryClass="com.xiay.httpendpoints.ui.HttpEndpointsToolWindowFactory"/>
+
+        <codeInsight.lineMarkerProvider
+                language="go"
+                implementationClass="com.xiay.httpendpoints.marker.HttpEndpointLineMarkerProvider"/>
+
+        <projectService
+                serviceInterface="com.xiay.httpendpoints.service.HttpEndpointService"
+                serviceImplementation="com.xiay.httpendpoints.service.HttpEndpointServiceImpl"/>
+
+        <postStartupActivity
+                implementation="com.xiay.httpendpoints.service.HttpEndpointsStartupActivity"/>
+    </extensions>
+
+</idea-plugin>
